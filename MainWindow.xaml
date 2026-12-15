@@ -1,0 +1,131 @@
+<Window x:Class="NCORP.SetupAssistant.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="NCORP Setup Assistant" Height="790" Width="1080" MinHeight="700" MinWidth="900"
+ WindowStartupLocation="CenterScreen" Background="#F3F5F8">
+ <Grid Margin="20">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Border Grid.Row="0" Background="#142B45" CornerRadius="12" Padding="20" Margin="0,0,0,14">
+   <DockPanel>
+    <StackPanel>
+     <TextBlock Text="NCORP" Foreground="White" FontSize="12" FontWeight="Bold"/>
+     <TextBlock Text="Setup Assistant" Foreground="White" FontSize="28" FontWeight="Bold"/>
+     <TextBlock Text="Windows workstation deployment • USB-ready • Online and offline capable" Foreground="#D5E2EF" FontSize="12"/>
+    </StackPanel>
+    <Border DockPanel.Dock="Right" Background="#244665" CornerRadius="8" Padding="12,7" VerticalAlignment="Center">
+     <TextBlock Text="WINDOWS 10 / 11" Foreground="White" FontSize="11" FontWeight="SemiBold"/>
+    </Border>
+   </DockPanel>
+  </Border>
+  <TabControl Grid.Row="1" Background="Transparent">
+   <TabItem Header="Applications">
+    <Grid Margin="12">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="1*"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
+     <Border Grid.Column="0" Background="White" CornerRadius="10" Padding="18" Margin="0,0,8,0">
+      <StackPanel>
+       <TextBlock Text="Choose software" FontSize="18" FontWeight="Bold"/>
+       <TextBlock Text="Browsers" Style="{StaticResource SectionHeading}"/>
+       <CheckBox x:Name="ChromeCheck" Content="Google Chrome" IsChecked="True" Style="{StaticResource AppCheck}"/>
+       <TextBlock Text="PDF tools" Style="{StaticResource SectionHeading}"/>
+       <CheckBox x:Name="AdobeCheck" Content="Adobe Acrobat Reader" IsChecked="True" Style="{StaticResource AppCheck}"/>
+       <TextBlock Text="Utilities" Style="{StaticResource SectionHeading}"/>
+       <CheckBox x:Name="WinRARCheck" Content="WinRAR" IsChecked="True" Style="{StaticResource AppCheck}"/>
+       <CheckBox x:Name="VlcCheck" Content="VLC Media Player" IsChecked="True" Style="{StaticResource AppCheck}"/>
+       <CheckBox x:Name="NotepadCheck" Content="Notepad++" IsChecked="True" Style="{StaticResource AppCheck}"/>
+       <TextBlock Text="Remote support" Style="{StaticResource SectionHeading}"/>
+       <CheckBox x:Name="AnyDeskCheck" Content="AnyDesk" IsChecked="False" Style="{StaticResource AppCheck}"/>
+       <TextBlock Text="Internet is used for winget downloads. Offline installer support is planned; this build does not yet bundle installers."
+        Foreground="#687789" FontSize="12" TextWrapping="Wrap" Margin="0,18,0,0"/>
+      </StackPanel>
+     </Border>
+     <Border Grid.Column="1" Background="White" CornerRadius="10" Padding="18" Margin="8,0,0,0">
+      <Grid>
+       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+       <StackPanel>
+        <TextBlock Text="Deployment" FontSize="18" FontWeight="Bold"/>
+        <TextBlock x:Name="StatusText" Text="Ready" Foreground="#687789" Margin="0,4,0,10"/>
+        <ProgressBar x:Name="InstallProgress" Height="8" Minimum="0" Maximum="100"/>
+        <WrapPanel Margin="0,10,0,10">
+         <Button Content="Office profile" Click="OfficeProfile_Click"/>
+         <Button Content="Full profile" Click="FullProfile_Click"/>
+         <Button Content="Select all" Click="SelectAll_Click"/>
+         <Button Content="Clear" Click="Clear_Click"/>
+        </WrapPanel>
+        <Button x:Name="InstallButton" Content="Install selected applications" Background="#1769AA" Foreground="White"
+         Click="InstallButton_Click" HorizontalAlignment="Stretch"/>
+       </StackPanel>
+       <DockPanel Grid.Row="1" Margin="0,14,0,6">
+        <TextBlock Text="Activity log" FontWeight="Bold"/>
+        <Button Content="Clear log" Click="ClearLog_Click" HorizontalAlignment="Right" Padding="8,3"/>
+       </DockPanel>
+       <TextBox x:Name="LogBox" Grid.Row="2" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+        VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="11"
+        Background="#101923" Foreground="#D8E4EF" BorderThickness="0" Padding="10"/>
+      </Grid>
+     </Border>
+    </Grid>
+   </TabItem>
+   <TabItem Header="Domain &amp; Network">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <Grid Margin="18">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="1*"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Background="White" CornerRadius="10" Padding="18" Margin="0,0,8,0">
+       <StackPanel>
+        <TextBlock Text="Active Directory domain" FontSize="18" FontWeight="Bold"/>
+        <TextBlock Text="Enter the domain FQDN (for example: corp.example.com)." Foreground="#687789" TextWrapping="Wrap" Margin="0,5,0,12"/>
+        <TextBlock Text="Domain name" FontWeight="SemiBold"/>
+        <TextBox x:Name="DomainBox" Height="32" Padding="7" Margin="0,4,0,10" />
+        <TextBlock Text="New computer name (optional)" FontWeight="SemiBold"/>
+        <TextBox x:Name="ComputerNameBox" Height="32" Padding="7" Margin="0,4,0,10"/>
+        <Button Content="Check domain readiness" Click="CheckDomain_Click" Background="#E8F1FA"/>
+        <Button Content="Join domain…" Click="JoinDomain_Click" Background="#1769AA" Foreground="White"/>
+        <TextBlock Text="Domain joining requires an authorized account and administrator approval. Credentials are entered in the Windows credential prompt and are not saved by this app."
+         Foreground="#687789" TextWrapping="Wrap" FontSize="12" Margin="0,12,0,0"/>
+       </StackPanel>
+      </Border>
+      <Border Grid.Column="1" Background="White" CornerRadius="10" Padding="18" Margin="8,0,0,0">
+       <StackPanel>
+        <TextBlock Text="Network overview" FontSize="18" FontWeight="Bold"/>
+        <TextBlock Text="Read-only diagnostics for the current adapter configuration." Foreground="#687789" TextWrapping="Wrap" Margin="0,5,0,12"/>
+        <Button Content="Refresh network information" Click="RefreshNetwork_Click" Background="#E8F1FA"/>
+        <TextBox x:Name="NetworkInfoBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+         VerticalScrollBarVisibility="Auto" MinHeight="230" FontFamily="Consolas" FontSize="11" Padding="10"/>
+       </StackPanel>
+      </Border>
+     </Grid>
+    </ScrollViewer>
+   </TabItem>
+   <TabItem Header="Printers">
+    <Grid Margin="18">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="1*"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
+     <Border Grid.Column="0" Background="White" CornerRadius="10" Padding="18" Margin="0,0,8,0">
+      <StackPanel>
+       <TextBlock Text="Add a network printer" FontSize="18" FontWeight="Bold"/>
+       <TextBlock Text="Use the printer's approved IP address and an installed driver name." Foreground="#687789" TextWrapping="Wrap" Margin="0,5,0,12"/>
+       <TextBlock Text="Printer name" FontWeight="SemiBold"/>
+       <TextBox x:Name="PrinterNameBox" Height="32" Padding="7" Margin="0,4,0,10"/>
+       <TextBlock Text="Printer IP address" FontWeight="SemiBold"/>
+       <TextBox x:Name="PrinterIpBox" Height="32" Padding="7" Margin="0,4,0,10"/>
+       <TextBlock Text="Driver name (must already be installed)" FontWeight="SemiBold"/>
+       <TextBox x:Name="PrinterDriverBox" Height="32" Padding="7" Margin="0,4,0,10"/>
+       <Button Content="Add printer" Click="AddPrinter_Click" Background="#1769AA" Foreground="White"/>
+       <TextBlock Text="This creates a Standard TCP/IP port and printer queue. Install the manufacturer's signed driver package first."
+        Foreground="#687789" TextWrapping="Wrap" FontSize="12" Margin="0,12,0,0"/>
+      </StackPanel>
+     </Border>
+     <Border Grid.Column="1" Background="White" CornerRadius="10" Padding="18" Margin="8,0,0,0">
+      <StackPanel>
+       <TextBlock Text="Installed printers" FontSize="18" FontWeight="Bold"/>
+       <Button Content="Refresh printer list" Click="RefreshPrinters_Click" HorizontalAlignment="Left" Background="#E8F1FA"/>
+       <ListBox x:Name="PrinterList" MinHeight="280" DisplayMemberPath="Name"/>
+      </StackPanel>
+     </Border>
+    </Grid>
+   </TabItem>
+  </TabControl>
+  <DockPanel Grid.Row="2" Margin="2,12,2,0">
+   <TextBlock Text="NCORP • IT Setup &amp; Deployment" Foreground="#687789" FontSize="11"/>
+   <TextBlock Text="Run with administrator rights for system changes." Foreground="#687789" FontSize="11" HorizontalAlignment="Right"/>
+  </DockPanel>
+ </Grid>
+</Window>
